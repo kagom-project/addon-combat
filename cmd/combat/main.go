@@ -27,7 +27,7 @@ var damage = "40"
 func main() {
 	socket := flag.String("socket", "", "UDS path supplied by Core")
 	bootstrapFD := flag.Int("bootstrap-fd", 0, "inherited runtime bootstrap pipe")
-	command := flag.String("command", "serve", "serve, describe, validate-config")
+	command := flag.String("command", "serve", "serve, describe, schema, validate-config")
 	config := flag.String("config", "", "combat.rules.v1 JSON for validate-config")
 	flag.Parse()
 	if *command != "serve" {
@@ -35,6 +35,14 @@ func main() {
 			log.Fatal("offline command cannot start service")
 		}
 		switch *command {
+		case "schema":
+			schema := combatconfig.SettingsSchema()
+			if err := schema.Validate(); err != nil {
+				log.Fatal(err)
+			}
+			if err := json.NewEncoder(os.Stdout).Encode(schema); err != nil {
+				log.Fatal(err)
+			}
 		case "describe":
 			if err := json.NewEncoder(os.Stdout).Encode(map[string]any{"addonId": "combat", "version": version, "profile": "combat.rules.v1", "actions": []string{"combat.attack"}, "required": []string{"profile", "energyStat", "healthStat", "energyFloor", "healthFloor", "cost", "damage"}}); err != nil {
 				log.Fatal(err)
