@@ -1,8 +1,11 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
+	"game-platform-poc/protocol/combatconfig"
 	"game-platform-poc/protocol/runtimeauth"
+	"io"
 	"log"
 	"net"
 	"os"
@@ -24,7 +27,37 @@ var damage = "40"
 func main() {
 	socket := flag.String("socket", "", "UDS path supplied by Core")
 	bootstrapFD := flag.Int("bootstrap-fd", 0, "inherited runtime bootstrap pipe")
+	command := flag.String("command", "serve", "serve, describe, validate-config")
+	config := flag.String("config", "", "combat.rules.v1 JSON for validate-config")
 	flag.Parse()
+	if *command != "serve" {
+		if *socket != "" || *bootstrapFD != 0 {
+			log.Fatal("offline command cannot start service")
+		}
+		switch *command {
+		case "describe":
+			if err := json.NewEncoder(os.Stdout).Encode(map[string]any{"addonId": "combat", "version": version, "profile": "combat.rules.v1", "actions": []string{"combat.attack"}, "required": []string{"profile", "energyStat", "healthStat", "energyFloor", "healthFloor", "cost", "damage"}}); err != nil {
+				log.Fatal(err)
+			}
+		case "validate-config":
+			f, err := os.Open(*config)
+			if err != nil {
+				log.Fatal(err)
+			}
+			defer f.Close()
+			raw, err := io.ReadAll(io.LimitReader(f, 65537))
+			var rules combatconfig.Rules
+			if err != nil || len(raw) > 65536 || combatconfig.Decode(raw, &rules) != nil || combatconfig.Require(raw, "profile", "energyStat", "healthStat", "energyFloor", "healthFloor", "cost", "damage") != nil || rules.Validate() != nil {
+				log.Fatal("invalid combat rules")
+			}
+			if err = json.NewEncoder(os.Stdout).Encode(map[string]bool{"valid": true}); err != nil {
+				log.Fatal(err)
+			}
+		default:
+			log.Fatal("unknown command")
+		}
+		return
+	}
 	n, err := strconv.ParseInt(damage, 10, 64)
 	if err != nil || n < 1 || n > 100 {
 		log.Fatal("invalid damage")
