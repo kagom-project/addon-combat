@@ -3,8 +3,8 @@ package main
 import (
 	"encoding/json"
 	"flag"
-	"game-platform-poc/protocol/combatconfig"
-	"game-platform-poc/protocol/runtimeauth"
+	"github.com/kagom-project/addons-sdk/combatconfig"
+	"github.com/kagom-project/addons-sdk/runtimeauth"
 	"io"
 	"log"
 	"net"
@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"syscall"
 
-	"game-platform-poc/addons/combat/internal/combat"
-	pb "game-platform-poc/protocol/gen/addonv1"
+	"github.com/kagom-project/addon-combat/internal/combat"
+	pb "github.com/kagom-project/addons-sdk/gen/addonv1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/health"

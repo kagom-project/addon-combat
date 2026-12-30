@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	pb "game-platform-poc/protocol/gen/addonv1"
+	pb "github.com/kagom-project/addons-sdk/gen/addonv1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

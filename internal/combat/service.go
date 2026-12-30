@@ -4,12 +4,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"game-platform-poc/protocol/combatconfig"
-	"game-platform-poc/protocol/registration"
+	"github.com/kagom-project/addons-sdk/combatconfig"
+	"github.com/kagom-project/addons-sdk/registration"
 	"google.golang.org/protobuf/proto"
 	"io"
 
-	pb "game-platform-poc/protocol/gen/addonv1"
+	pb "github.com/kagom-project/addons-sdk/gen/addonv1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

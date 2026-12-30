@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"game-platform-poc/protocol/combatconfig"
-	pb "game-platform-poc/protocol/gen/addonv1"
+	"github.com/kagom-project/addons-sdk/combatconfig"
+	pb "github.com/kagom-project/addons-sdk/gen/addonv1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
