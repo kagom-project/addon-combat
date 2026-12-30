@@ -1,3 +1,5 @@
+<img src="brand/icon.png" alt="Kagom Combat Addon" width="144" align="right" />
+
 # Kagom Combat Addon
 
 [English (canonical)](README.md) · [エージェントガイド](AGENTS.ja.md)
